@@ -19,4 +19,5 @@ echo "==> Applying settings..."
 bash "$DOTFILES/settings.sh"
 
 hyprctl reload >/dev/null 2>&1 || true
+omarchy menu refresh >/dev/null 2>&1 || true  # pick up the linked menu extension
 echo "Done. Open a new terminal to pick up shell changes."

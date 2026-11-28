@@ -27,7 +27,7 @@ The repo is public, so cloning doesn't need `gh auth`. You only need it to push.
 `stow/<package>/` is laid out like `$HOME`:
 
 - `hypr`: `input.lua` (natural scroll) and `monitors.lua` (minibook's rotated DSI-1 panel; other displays use Omarchy's defaults)
-- `omarchy`: `shell.json` (bar, dock, idle) and `defaults/` (default agent and dictation app)
+- `omarchy`: `shell.json` (bar, dock, idle), `defaults/` (default agent and dictation app) and `extensions/omarchy-menu.jsonc` (the Theme menu lists preferred themes: White and Vantablack)
 - `bash`: `.bashrc`, which is Omarchy's stock file plus personal aliases
 - `agents`: `.agents/AGENTS.md`, notes shared by every coding agent. `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md` and `~/.config/opencode/AGENTS.md` are symlinks to it.
 
