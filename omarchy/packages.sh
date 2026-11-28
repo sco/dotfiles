@@ -1,18 +1,14 @@
 #!/usr/bin/env bash
+# Packages on top of a stock Omarchy install. All are in the Arch or Omarchy repos.
 set -euo pipefail
 
-echo "==> Removing unwanted Omarchy defaults..."
-sudo pacman -Rns --noconfirm libreoffice-fresh typora xournalpp 2>/dev/null || true
-
-echo "==> Installing additional packages..."
-yay -S --noconfirm \
-  avahi \
-  bun \
-  garage \
-  libsecret \
-  linux-zen \
-  linux-zen-headers \
-  minibook-support-git \
+omarchy pkg add \
+  stow \
+  1password \
+  1password-cli \
+  google-chrome \
+  owe \
+  socat \
+  superwhisper-bin \
   tailscale \
-  wtype \
-  zen-browser-bin
+  wtype

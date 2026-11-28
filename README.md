@@ -36,4 +36,4 @@ sudo nixos-rebuild switch --flake path:/home/sco/nix#mini
 
 ## Omarchy
 
-Older Omarchy setup notes and files may still exist in this repo. They are now reference material, not the active source of truth for `mini`.
+`omarchy/` holds the config for Omarchy machines (currently `minibook`): Stow packages plus install scripts. See `omarchy/README.md`. It is separate from the NixOS setup for `mini`.

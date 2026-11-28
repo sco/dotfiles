@@ -1,20 +1,17 @@
 #!/usr/bin/env bash
+# Set up an Omarchy machine from this repo: packages, web apps, then config links.
+# Safe to re-run.
 set -euo pipefail
 
-DOTFILES="$(cd "$(dirname "$0")/.." && pwd)"
-OMARCHY="$DOTFILES/omarchy"
+OMARCHY="$(cd "$(dirname "$0")" && pwd)"
 
-echo "==> Symlinking shell and git config..."
-ln -sf "$DOTFILES/.shell.common" "$HOME/.shell.common"
-ln -sf "$DOTFILES/.gitconfig" "$HOME/.gitconfig"
-
-echo "==> Installing/removing packages..."
+echo "==> Installing packages..."
 bash "$OMARCHY/packages.sh"
 
-echo "==> Setting up custom webapps..."
+echo "==> Installing web apps..."
 bash "$OMARCHY/webapps.sh"
 
-echo "==> Copying Hyprland bindings..."
-cp "$OMARCHY/hypr/bindings.conf" "$HOME/.config/hypr/bindings.conf"
+echo "==> Linking config..."
+bash "$OMARCHY/link.sh"
 
-echo "Done!"
+echo "Done. Run 'hyprctl reload' (or log out and back in) to pick up Hyprland changes."
