@@ -1,39 +1,51 @@
 # dotfiles
 
-Personal config for `sco` machines.
+Overrides on top of a stock [Omarchy](https://omarchy.org) install.
 
-## Current NixOS Setup
+The only files tracked here are ones that differ from Omarchy's defaults.
+Everything else stays as Omarchy installs it, so new defaults still arrive with
+Omarchy updates.
 
-This machine is `mini`.
+## Fresh install
 
-The active NixOS/Home Manager config lives in:
-
-```sh
-~/nix
-```
-
-Use this to apply changes:
+After installing Omarchy:
 
 ```sh
-nrs
+git clone https://github.com/sco/dotfiles ~/dotfiles && ~/dotfiles/install.sh
 ```
 
-`nrs` is a Home Manager helper for:
+The repo is public, so cloning doesn't need `gh auth`. You only need it to push.
+`install.sh` is safe to re-run. It does four things:
+
+1. `packages.sh` installs packages added on top of stock Omarchy, including `stow`.
+2. `webapps.sh` creates custom web app launchers (icons are in `webapps/icons/`).
+3. `link.sh` symlinks every file under `stow/<package>/` into `$HOME` with GNU Stow.
+4. `settings.sh` applies settings that aren't files: the theme (White) and git identity.
+
+## What's tracked
+
+`stow/<package>/` is laid out like `$HOME`:
+
+- `hypr`: `input.lua` (natural scroll) and `monitors.lua` (minibook's rotated DSI-1 panel; other displays use Omarchy's defaults)
+- `omarchy`: `shell.json` (bar, dock, idle) and `defaults/` (default agent and dictation app)
+- `bash`: `.bashrc`, which is Omarchy's stock file plus personal aliases
+- `agents`: `.agents/AGENTS.md`, notes shared by every coding agent. `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md` and `~/.config/opencode/AGENTS.md` are symlinks to it.
+
+## Day to day
+
+Edit files in `~/.config` as usual. The tracked ones are symlinks into this repo,
+so `git status` in `~/dotfiles` shows your changes.
+
+Some Omarchy commands, such as `omarchy bar …`, shell settings and `omarchy refresh`,
+replace a file instead of editing it, which breaks its symlink. Afterwards, run:
 
 ```sh
-sudo nixos-rebuild switch --flake path:/home/sco/nix#mini
+~/dotfiles/sync.sh
 ```
 
-`/etc/nixos` is old/bootstrap config, not the source of truth.
+It moves the new file back into the repo and re-links it. Then review `git diff`
+and commit.
 
-## Layout
-
-- `nix/` - NixOS and Home Manager config
-- `.config/hypr/` - Hyprland config and local keybindings
-- `.config/quickshell/` - Quickshell config
-- `bin/` - personal scripts
-- `.shell.common` - portable shell additions sourced by Home Manager
-
-## Omarchy
-
-`omarchy/` holds the config for Omarchy machines (currently `minibook`): Stow packages plus install scripts. See `omarchy/README.md`. It is separate from the NixOS setup for `mini`.
+- **To track another file**, copy it to the same path under `stow/<package>/`
+  (create a new package directory if needed) and run `./link.sh`.
+- **For a setting changed with a command** (theme, font and so on), add the command to `settings.sh`.

@@ -5,7 +5,7 @@
 -- Wayland-native, accepts fractions (1.6, 1.75), and applies immediately.
 -- "auto" lets Hyprland pick per display.
 local omarchy_monitor_scale = "auto"
-hl.monitor({ output = "", mode = "preferred", position = "auto", scale = omarchy_monitor_scale, transform=3 })
+hl.monitor({ output = "", mode = "preferred", position = "auto", scale = omarchy_monitor_scale })
 hl.monitor({ output = "DSI-1", mode = "preferred", position = "auto", scale = 1.6, transform=3 })
 
 -- Configure a specific monitor.

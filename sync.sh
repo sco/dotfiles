@@ -13,5 +13,5 @@ cd "$OMARCHY/stow"
 
 stow --no-folding --adopt --restow --target="$HOME" */
 
-cd "$OMARCHY/.."
-git status --short -- omarchy/stow
+cd "$OMARCHY"
+git status --short -- stow
