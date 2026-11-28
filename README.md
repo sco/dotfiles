@@ -20,7 +20,7 @@ The repo is public, so cloning doesn't need `gh auth`. You only need it to push.
 1. `packages.sh` installs extra packages (including `stow`) and removes unwanted preinstalled ones.
 2. `webapps.sh` adds web apps (Tailscale, Muse, Notes, Gmail, Calendar; icons in `webapps/icons/`) and removes unwanted preinstalled ones.
 3. `link.sh` symlinks every file under `stow/<package>/` into `$HOME` with GNU Stow.
-4. `settings.sh` applies settings that aren't files: the theme (White), default browser (Chrome) and git identity.
+4. `settings.sh` applies settings that aren't files: the theme (White), default browser (Chrome), weather location (San Francisco) and git identity.
 
 ## What's tracked
 

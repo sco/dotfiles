@@ -19,24 +19,26 @@
         {
           "cities": [
             {
-              "name": "Los Angeles",
-              "zone": "America/Los_Angeles"
+              "name": "San Francisco",
+              "zone": "America/Los_Angeles",
+              "lat": 37.77,
+              "lon": -122.42
+            },
+            {
+              "name": "Kansas City",
+              "zone": "America/Chicago",
+              "lat": 39.1,
+              "lon": -94.58
             },
             {
               "name": "New York",
-              "zone": "America/New_York"
+              "zone": "America/New_York",
+              "lat": 40.71,
+              "lon": -74.01
             },
             {
-              "name": "London",
-              "zone": "Europe/London"
-            },
-            {
-              "name": "Dubai",
-              "zone": "Asia/Dubai"
-            },
-            {
-              "name": "Tokyo",
-              "zone": "Asia/Tokyo"
+              "name": "UTC",
+              "zone": "UTC"
             }
           ],
           "id": "omarchy.elsewhen"

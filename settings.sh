@@ -12,6 +12,9 @@ fi
 # Default browser (stock Omarchy uses Chromium). Web apps open in it too.
 omarchy default browser chrome
 
+# Weather location (stock auto-detects it from your IP address). Stored in ~/.local/state, so it's set here.
+omarchy weather location --set "San Francisco" 37.77,-122.42
+
 # Git identity. `git config --global` writes to ~/.config/git/config by replacing
 # the file, so it's set here instead of being a tracked file.
 git config --global user.name "Scott Raymond"
