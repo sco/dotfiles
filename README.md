@@ -49,3 +49,45 @@ and commit.
 - **To track another file**, copy it to the same path under `stow/<package>/`
   (create a new package directory if needed) and run `./link.sh`.
 - **For a setting changed with a command** (theme, font and so on), add the command to `settings.sh`.
+
+## Common changes
+
+### Preferred themes
+
+The Theme menu (Super+Ctrl+T, or Appearance → Theme) lists only preferred themes,
+plus "All themes…" for Omarchy's full picker. The list is in
+`stow/omarchy/.config/omarchy/extensions/omarchy-menu.jsonc`. To add a theme, copy
+one of the `appearance.theme.<name>` lines and change the id, label and both theme
+names. `omarchy theme list` shows the exact names.
+
+Stock themes can't be removed: they belong to the `omarchy` package and come back
+on update. `omarchy theme remove` only deletes themes installed with
+`omarchy theme install`. That's why this overrides the menu instead.
+
+Two quirks of menu overrides:
+
+- **Fields you leave out come through blank, not inherited.** An override of an
+  existing entry must restate its `icon`, `label` and `aliases`. Otherwise the menu
+  shows the raw id as the title, and routes like `omarchy menu summon theme` stop
+  resolving.
+- **The menu doesn't notice a newly linked file.** Run `omarchy menu refresh`.
+  (`install.sh` does this. Edits to an already-linked file reload on their own.)
+
+The theme applied on a fresh install is set separately, in `settings.sh`.
+
+### Web apps
+
+Add a `"Name|url"` line to `webapps.sh` and save the icon as `webapps/icons/<Name>.png`.
+Preinstalled web apps to remove go in the `remove` list in the same file.
+
+### Packages
+
+`packages.sh` has an `omarchy pkg add` list and an `omarchy pkg drop` list.
+
+### Bar, clock and world clock
+
+Use `omarchy bar set <widget> <key> <value>` (add `--json` for structured values),
+then run `sync.sh`. For example, the clock format is
+`omarchy bar set omarchy.clock format "'0'yyyyMMdd'T'HHmm"`.
+The world clock's home city is its `here` setting, and it only applies while the
+machine's time zone matches.
