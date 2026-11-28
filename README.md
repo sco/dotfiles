@@ -17,10 +17,10 @@ git clone https://github.com/sco/dotfiles ~/dotfiles && ~/dotfiles/install.sh
 The repo is public, so cloning doesn't need `gh auth`. You only need it to push.
 `install.sh` is safe to re-run. It does four things:
 
-1. `packages.sh` installs packages added on top of stock Omarchy, including `stow`.
-2. `webapps.sh` creates custom web app launchers (icons are in `webapps/icons/`).
+1. `packages.sh` installs extra packages (including `stow`) and removes unwanted preinstalled ones.
+2. `webapps.sh` adds custom web apps (icons are in `webapps/icons/`) and removes unwanted preinstalled ones.
 3. `link.sh` symlinks every file under `stow/<package>/` into `$HOME` with GNU Stow.
-4. `settings.sh` applies settings that aren't files: the theme (White) and git identity.
+4. `settings.sh` applies settings that aren't files: the theme (White), default browser (Chrome) and git identity.
 
 ## What's tracked
 

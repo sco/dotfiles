@@ -9,6 +9,9 @@ if [[ "$(omarchy theme current)" != "White" ]]; then
   omarchy theme set White
 fi
 
+# Default browser (stock Omarchy uses Chromium). Web apps open in it too.
+omarchy default browser chrome
+
 # Git identity. `git config --global` writes to ~/.config/git/config by replacing
 # the file, so it's set here instead of being a tracked file.
 git config --global user.name "Scott Raymond"
