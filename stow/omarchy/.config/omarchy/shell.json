@@ -19,19 +19,19 @@
         {
           "cities": [
             {
-              "name": "San Francisco",
+              "name": "SF",
               "zone": "America/Los_Angeles",
               "lat": 37.77,
               "lon": -122.42
             },
             {
-              "name": "Kansas City",
+              "name": "KC",
               "zone": "America/Chicago",
               "lat": 39.1,
               "lon": -94.58
             },
             {
-              "name": "New York",
+              "name": "NYC",
               "zone": "America/New_York",
               "lat": 40.71,
               "lon": -74.01
@@ -41,7 +41,13 @@
               "zone": "UTC"
             }
           ],
-          "id": "omarchy.elsewhen"
+          "id": "omarchy.elsewhen",
+          "here": {
+            "name": "SF",
+            "zone": "America/Los_Angeles",
+            "lat": 37.77,
+            "lon": -122.42
+          }
         },
         {
           "id": "omarchy.weather"
