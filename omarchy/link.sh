@@ -24,7 +24,7 @@ for pkg in */; do
         mv "$target" "$target.pre-dotfiles"
       fi
     fi
-  done < <(find "$pkg" -type f -print0)
+  done < <(find "$pkg" \( -type f -o -type l \) -print0)
 done
 
 stow --no-folding --restow --target="$HOME" */

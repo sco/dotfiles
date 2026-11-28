@@ -21,6 +21,7 @@ gh repo clone sco/dotfiles ~/dotfiles
 - `stow/<package>/` is laid out like `$HOME`. `link.sh` symlinks each file into place with GNU Stow.
   - `hypr` holds `input.lua` (natural scroll) and `monitors.lua` (rotated DSI-1 panel, specific to minibook).
   - `omarchy` holds `shell.json` (bar, dock, idle), `defaults/` (agent and dictation choices) and the `owe` theme-set hook.
+  - `agents` holds `.agents/AGENTS.md`, notes shared by every coding agent. The Claude Code (`~/.claude/CLAUDE.md`), Codex and opencode paths are symlinks to it.
 - `packages.sh` lists packages added on top of stock Omarchy.
 - `webapps.sh` and `webapps/icons/` define custom web app launchers.
 
