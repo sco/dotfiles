@@ -26,8 +26,8 @@ The repo is public, so cloning doesn't need `gh auth`. You only need it to push.
 
 `stow/<package>/` is laid out like `$HOME`:
 
-- `hypr`: `input.lua` (natural scroll) and `monitors.lua` (minibook's rotated DSI-1 panel; other displays use Omarchy's defaults)
-- `omarchy`: `shell.json` (bar, dock, idle), `defaults/` (default agent and dictation app) and `extensions/omarchy-menu.jsonc` (the Theme menu lists preferred themes: White and Vantablack)
+- `hypr`: `input.lua` (natural scroll) and `monitors.lua` (per-display rules for minibook's `DSI-1` and XPS's `LG Display 0x0804`, plus optional untracked `~/.config/hypr/monitors.local.lua`; other displays use Omarchy's defaults)
+- `omarchy`: `shell.json` (bar, dock, idle) and `defaults/` (default agent and dictation app)
 - `bash`: `.bashrc`, which is Omarchy's stock file plus personal aliases
 - `agents`: `.agents/AGENTS.md`, notes shared by every coding agent. `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md` and `~/.config/opencode/AGENTS.md` are symlinks to it.
 
@@ -52,28 +52,12 @@ and commit.
 
 ## Common changes
 
-### Preferred themes
+### Monitors
 
-The Theme menu (Super+Ctrl+T, or Appearance → Theme) lists only preferred themes,
-plus "All themes…" for Omarchy's full picker. The list is in
-`stow/omarchy/.config/omarchy/extensions/omarchy-menu.jsonc`. To add a theme, copy
-one of the `appearance.theme.<name>` lines and change the id, label and both theme
-names. `omarchy theme list` shows the exact names.
-
-Stock themes can't be removed: they belong to the `omarchy` package and come back
-on update. `omarchy theme remove` only deletes themes installed with
-`omarchy theme install`. That's why this overrides the menu instead.
-
-Two quirks of menu overrides:
-
-- **Fields you leave out come through blank, not inherited.** An override of an
-  existing entry must restate its `icon`, `label` and `aliases`. Otherwise the menu
-  shows the raw id as the title, and routes like `omarchy menu summon theme` stop
-  resolving.
-- **The menu doesn't notice a newly linked file.** Run `omarchy menu refresh`.
-  (`install.sh` does this. Edits to an already-linked file reload on their own.)
-
-The theme applied on a fresh install is set separately, in `settings.sh`.
+Per-display rules live in `stow/hypr/.config/hypr/monitors.lua` (matched by output
+or `desc:` from `hyprctl monitors all`), so the same file works across machines.
+For one-off machine-specific overrides that shouldn't be shared, create an
+untracked `~/.config/hypr/monitors.local.lua`; `monitors.lua` loads it if present.
 
 ### Web apps
 

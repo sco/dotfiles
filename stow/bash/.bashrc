@@ -14,3 +14,7 @@ source "$OMARCHY_PATH/default/bash/rc"
 # alias p='python'
 
 alias maxi='ssh sco@raymond-maxi'
+
+# Launch standard (Omarchy) Neovim for vim/vi as well as nvim
+alias vim='nvim'
+alias vi='nvim'

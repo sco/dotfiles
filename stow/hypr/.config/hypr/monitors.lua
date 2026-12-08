@@ -1,4 +1,4 @@
--- See https://wiki.hypr.land/Configuring/Basics/Monitorsh
+-- See https://wiki.hypr.land/Configuring/Basics/Monitors/
 -- List current monitors and supported resolutions with: hyprctl monitors all
 
 -- Monitor scale is Hyprland's scale for the output. It sizes everything
@@ -6,7 +6,12 @@
 -- "auto" lets Hyprland pick per display.
 local omarchy_monitor_scale = "auto"
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = omarchy_monitor_scale })
-hl.monitor({ output = "DSI-1", mode = "preferred", position = "auto", scale = 1.6, transform=3 })
+
+-- Per-display overrides (shared across machines; only matching panels apply):
+-- Minibook rotated internal panel
+hl.monitor({ output = "DSI-1", mode = "preferred", position = "auto", scale = 1.6, transform = 3 })
+-- XPS internal panel (2560x1600@120Hz)
+hl.monitor({ output = "desc:LG Display 0x0804", mode = "preferred", position = "auto", scale = 2 })
 
 -- Configure a specific monitor.
 -- hl.monitor({ output = "DP-2", mode = "2560x1440@144", position = "0x0", scale = 1 })
@@ -21,3 +26,11 @@ hl.monitor({ output = "DSI-1", mode = "preferred", position = "auto", scale = 1.
 -- app for a change to reach it.
 local omarchy_gdk_scale = 2
 hl.env("GDK_SCALE", tostring(omarchy_gdk_scale))
+
+-- Optional machine-local monitor overrides (untracked by dotfiles).
+local local_monitors = (os.getenv("HOME") or "") .. "/.config/hypr/monitors.local.lua"
+local f = io.open(local_monitors, "r")
+if f then
+  f:close()
+  dofile(local_monitors)
+end

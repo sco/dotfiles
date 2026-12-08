@@ -3,9 +3,9 @@
 # break a symlink, so they're applied with commands instead of tracked as files.
 set -euo pipefail
 
-# Theme (stock Omarchy starts on Tokyo Night). Only re-apply it if it's different,
-# since a theme change restarts parts of the desktop.
-if [[ "$(omarchy theme current)" != "White" ]]; then
+# Theme (stock Omarchy starts on Tokyo Night). Only switch to White on a fresh
+# install so existing machines keep whatever theme (including custom themes) they're using.
+if [[ "$(omarchy theme current)" == "Tokyo Night" ]]; then
   omarchy theme set White
 fi
 
