@@ -29,6 +29,7 @@ The repo is public, so cloning doesn't need `gh auth`. You only need it to push.
 - `hypr`: `input.lua` (natural scroll) and `monitors.lua` (per-display rules for minibook's `DSI-1` and XPS's `LG Display 0x0804`, plus optional untracked `~/.config/hypr/monitors.local.lua`; other displays use Omarchy's defaults)
 - `omarchy`: `shell.json` (bar, dock, idle) and `defaults/` (default agent and dictation app)
 - `bash`: `.bashrc`, which is Omarchy's stock file plus personal aliases
+- `starship`: `starship.toml`, Omarchy's stock prompt with a dimmed hostname prefix
 - `agents`: `.agents/AGENTS.md`, notes shared by every coding agent. `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md` and `~/.config/opencode/AGENTS.md` are symlinks to it.
 
 ## Day to day
