@@ -1,12 +1,12 @@
 {
   "bar": {
-    "background": "opaque",
+    "background": "none",
     "layout": {
       "center": [
         {
           "format": "'0'yyyyMMdd'T'HHmm",
           "formatAlt": "d MMMM 'W'ww yyyy",
-          "id": "omarchy.clock",
+          "id": "sco.clock",
           "verticalFormat": "HH\n—\nmm"
         }
       ],
@@ -19,35 +19,35 @@
         {
           "cities": [
             {
-              "name": "SF",
-              "zone": "America/Los_Angeles",
               "lat": 37.77,
-              "lon": -122.42
+              "lon": -122.42,
+              "name": "SF",
+              "zone": "America/Los_Angeles"
             },
             {
-              "name": "KC",
-              "zone": "America/Chicago",
               "lat": 39.1,
-              "lon": -94.58
+              "lon": -94.58,
+              "name": "KC",
+              "zone": "America/Chicago"
             },
             {
-              "name": "NYC",
-              "zone": "America/New_York",
               "lat": 40.71,
-              "lon": -74.01
+              "lon": -74.01,
+              "name": "NYC",
+              "zone": "America/New_York"
             },
             {
               "name": "UTC",
               "zone": "UTC"
             }
           ],
-          "id": "omarchy.elsewhen",
           "here": {
-            "name": "SF",
-            "zone": "America/Los_Angeles",
             "lat": 37.77,
-            "lon": -122.42
-          }
+            "lon": -122.42,
+            "name": "SF",
+            "zone": "America/Los_Angeles"
+          },
+          "id": "omarchy.elsewhen"
         },
         {
           "id": "omarchy.weather"
@@ -84,6 +84,9 @@
           "id": "omarchy.network"
         },
         {
+          "id": "omarchy.mv7plus"
+        },
+        {
           "id": "omarchy.audio"
         },
         {
@@ -103,7 +106,7 @@
   },
   "dock": {
     "pinned": [
-      "org.gnome.Nautilus",
+      "folio",
       "foot",
       "omacalc",
       "omawrite",
@@ -111,7 +114,8 @@
       "YouTube",
       "google-chrome"
     ],
-    "position": "bottom"
+    "position": "bottom",
+    "visibility": "first-app"
   },
   "idle": {
     "lock": 300,
