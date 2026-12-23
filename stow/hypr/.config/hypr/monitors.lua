@@ -39,7 +39,7 @@
 -- Kept from your earlier monitors.lua, which is saved as monitors.lua.bak.1796768838.
 -- Per-display overrides (shared across machines; only matching panels apply):
 -- Minibook rotated internal panel
-hl.monitor({ output = "DSI-1", mode = "preferred", position = "auto", scale = 1.6, transform = 3 })
+hl.monitor({ output = "DSI-1", mode = "preferred", position = "auto", scale = 2, transform = 3 })
 -- XPS internal panel (2560x1600@120Hz)
 hl.monitor({ output = "desc:LG Display 0x0804", mode = "preferred", position = "auto", scale = 2 })
 

@@ -13,7 +13,7 @@ source "$OMARCHY_PATH/default/bash/rc"
 # Make an alias for invoking commands you use constantly
 # alias p='python'
 
-alias maxi='ssh sco@raymond-maxi'
+alias maxi="ssh -t sco@maxi.warthog-yo.ts.net '\$SHELL -lc \"tmux new -As main\"'"
 
 # Launch standard (Omarchy) Neovim for vim/vi as well as nvim
 alias vim='nvim'
